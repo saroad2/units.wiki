@@ -1,11 +1,8 @@
 # basic usage
 
-all examples are written using the following classes:
-- Meters
-- Yards
-- MetersPerSecond
+back to [home](Home.md)
 
-Of course that the same usage will be for any other unit.
+The following examples are relevant to all units given by the *units* library.
 
 Construtors
 =======
