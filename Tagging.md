@@ -1,9 +1,8 @@
-#tagging
+# Tagging
 
 back to [home](Home.md)
 
-Motivation
-=======
+## Motivation
 
 Assume you have the following class:
 
@@ -48,8 +47,7 @@ Did you notice the mistake? Accedently you switched the lat and long.
 
 With tags, you can prevent this problem.
 
-What are Tags?
-=========
+## What are Tags?
 
 Tagging is our way to give a certain unit **special meaning**. in our case, the coordinates are not just arbitrary degrees, but they are latitude and longitude with very distinctive meaning to each one of them.
 
@@ -89,8 +87,7 @@ LatLong coordinate{latitude, Degrees{33}}; // This will not compile, since you c
 LatLong coordinate{longitude, latitude}; // This will not compile, since the values are switches
 ```
 
-Class Tagging
-=========
+## Class Tagging
 
 As in the example above, you can tag classes by using the `Tag<>` typedef. It takes a unit class and tag classes and creates a tagged unit with those tags. for example:
 
@@ -104,8 +101,7 @@ using TaggedMeters2 = Tag<Meters, tag1, tag2, tag3>; // This unit has the "tag1"
 using TaggedMeters3 = Tag<TaggedMeters1, tag2>; // This unit has both the "tag1" and "tag2" tags.
 ```
 
-Class Untagging
-=========
+## Class Untagging
 
 You can remove tags from a given unit class using the `Untag<>` typedef. For example:
 
@@ -116,8 +112,7 @@ using UntagedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only
 using UntagedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the tag3" tag.
 ```
 
-Object Tagging
-=========
+## Object Tagging
 
 You can tag a given object using the `tag()` function. It creates a new copied object with same value and unit, but with the given tag. Here is an example using the privously defined tags.
 
@@ -128,8 +123,7 @@ auto tm2 = tag<tag1, tag2, tag3>(m); // This object has the "tag1", "tag2" and "
 auto tm3 = tag<tag2>(tm1); // This object has both the "tag1" and "tag2" tags.
 ```
 
-Object Untagging
-==========
+## Object Untagging
 
 Same as class untagging, you can untag unit object using the `untag` function. For example:
 
@@ -140,8 +134,7 @@ auto um2 = untag<tag1, tag2>(am); // This object has only the "tag3" tags.
 auto um3 = untag<tag2>(um1); // This object has only the "tag3" tags.
 ```
 
-Untag All
-======
+## Untag All
 
 You can untag all tags from classes using the `UntagAll<>` typedef and from objects using the `untagAll()` function. For example:
 
@@ -151,8 +144,7 @@ bool isSameClass = std::is_same<AllUntaggdMeters, Meters>::value // This is true
 bool isSameObject = untagAll(am) == 3_meters; // This is true!
 ```
 
-Tags Checking
-=============
+## Tags Checking
 
 You can use the `hasTag()` function to check if a unit has a certain tag. This function is `static constexpr`, which means:
 

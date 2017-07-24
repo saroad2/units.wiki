@@ -1,11 +1,10 @@
-# basic usage
+# Basic Usage
 
 back to [home](Home.md)
 
 The following examples are relevant to all units given by the *units* library.
 
-Construtors
-=======
+## Construtors
 
 All units classes are supporting the following constructors:
 
@@ -34,8 +33,7 @@ Meters m2{y}; // Will not compile, since there is not implicit conversion betwee
 
 The reason the double constructor is explicit is that we want the user to declare the unit he is using in his code. Using the `explicit` keyword of c++ helps us get this effect.
 
-Sumation and Substraction
-================
+## Sumation and Substraction
 
 You can add and substract units objects from the same class. Look at the following code for example:
 
@@ -57,8 +55,7 @@ Meters m3 = -y; // Will not compile, since you can't convert from different unit
 auto m4 = m - y; ; // Will not compile, since you cannot substract different units.
 ```
 
-Multiply by Scalar
-==========
+## Multiply by Scalar
 
 You can multiply every unit with doubles from the right and and the left. This operation represent multiplication by scalar. Look at the following code for example:
 
@@ -69,8 +66,7 @@ auto m2 = 3 * m1; // Equal to Meters{6}
 auto m3 = m1 * 2.5; // Equal to Meters{7.5}
 ```
 
-Comparison
-=======
+## Comparison
 
 You can compare between units the same way you compare doubles. Look at the following code for example:
 
@@ -99,8 +95,7 @@ if (m == y) cout << "equal!" << endl; // Will not compile, since you cannot comp
 bool bigger = m < y; // Will not compile, since you cannot compare between different units
 ```
 
-Printings
-=====
+## Printings
 
 All units support printings. When printing a unit it prints the unit name as well. Look at the following code for example:
 
@@ -110,8 +105,7 @@ cout << Yards{4.5} << endl; // Will print "4.5 yards"
 cout << MetersPerSecond{-7.123} << endl; // Will print "-7.123 meters/second"
 ```
 
-User Defined Literals
-============
+## User Defined Literals
 
 every unit has a user defined literal for it. Look at the following code for example:
 
@@ -120,8 +114,7 @@ cout << 3_meters << endl; // Will print "3 meters"
 auto y = -5.2_yards; // Equal to Yards{-5.2}
 ```
 
-Units Cast
-======
+## Units Cast
 
 You can cast from one unit to another using the `units_cast()` function. Look at the following code for example:
 

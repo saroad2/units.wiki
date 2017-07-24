@@ -1,9 +1,8 @@
-#units-operations
+# Units Operations
 
 back to [home](Home.md)
 
-Motivation
-==========
+## Motivation
 
 It is well known that:
 
@@ -32,8 +31,7 @@ auto driveDistance = units_multiply<Yards>(carSpeed, driveDuration);
 
 gives us the result as a Yards object.
 
-Units Multiplication
-============
+## Units Multiplication
 
 As we've seen, `units_multiply()`calculates the multiplication of two unit objects and returns the result in any wanted unit. The result type given by the user is validated to be from the right type. For example:
 
@@ -70,8 +68,7 @@ auto volume = units_multiply<Tag<Liters, tag3>>(length, width, height); // has o
 
 `units_multiply()` is a `constexpr` function, which means it can be run in **compiletime**.
 
-Units Ratio
-=======
+## Units Ratio
 
 You can calculate the ratio of two units using the `units_ratio()` function. Its API is similar to `units_multiply()`. For example:
 
@@ -96,8 +93,7 @@ The left and right variables of the `units_ratio()` are the numerator and denume
 
 `units_ratio()` is also a `constexpr` function.
 
-Units Pow, Square and Cube
-=================
+## Units Pow, Square and Cube
 
 You can use `units_pow()` in order to calculate areas or volumes of perfect shapes. for example:
 
