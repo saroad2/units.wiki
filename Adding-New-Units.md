@@ -1,5 +1,5 @@
 
-# adding_new_units
+# Adding New Units
 
 back to [home](Home.md)
 
@@ -12,12 +12,13 @@ If you still wish to add a new unit manually, you should read the contributors g
 
 # Getting started
 
-The units generator reads a [json](http://www.json.org/) file and generate all units from it
-In order to add new units to the library go to unit_generator/src/main/resources/data/units.json
+The units generator reads a [json](http://www.json.org/) file and generate all units from it.
+This json file is in unit_generator/src/main/resources/data/units.json.
+Edit this file in order to add new unit types and unit scales.
 
 ## Adding new unit type
 
-This is the abstract type of units (such as length, duration, force, frequency, etc.). You can add new unit types by adding a new json object the "unit_types" list. This object must have a "type_name" slot with a valid name (only letters and spaces).
+This is the abstract type of units (such as length, duration, force, frequency, etc.). You can add new unit types by adding a new json object to the "unit_types" list. This object must have a "type_name" slot with a valid name (only letters and spaces).
 There are 2 kinds of unit types:
 
 ### Basic type
@@ -90,15 +91,15 @@ Complex type:
 ## Adding new unit scale
 
 This is the actual unit (such as meters, yards, degrees, newtons, hertz, etc.). 
-Every unit scale has a type. You can add new scales to an existing type or create a new type.
+Every unit scale has a type. You can add new scales to an existing type or create a new type and your scale to it.
 You should add the new scale to the "unit_scales" list of this type as a json object. This object must have a "singular_name" and "plural_name" slots with a string value which are used for prints. If the "plural_name" value doesn't have letters and spaces only you should add a "name" slot that does.
 
-Every new scale must also have **exactly one** of the followings.
+Every new scale must also have **exactly one** of the following slots:
 
-* "is_basic" - this is a boolean slot that sais that this is the first scale of a type. There can be at most one scale with this slot per type.
+* "is_basic" - this is a boolean slot that says that this is the first scale of a type. There can be at most one scale with this slot per type, and basic types must have one.
 * "multiplyer_number" and "relative_to" - those slots imply the relation between this new scale **to an existing scale**. for example, yards is 0.9144 meters.
-* "multiplyer_number" and "relative_to" - Same is the above, but with string such as kilo, mega, centi, etc. as a multiplyer.
-* ratio - same as types ratio, but for scales. for example:
+* "multiplyer_string" and "relative_to" - Same is the above, but with string such as kilo, mega, centi, etc. as a multiplyer.
+* "ratio" - same as types ratio, but for scales. for example:
 > newtons = kilograms * meters / seconds * seconds
 
 ### Examples
@@ -161,6 +162,25 @@ Multiply type:
 
 ## Generating!
 
-After you finished on adding your new units, build the project using [Gradle](https://gradle.org/), and the new units will be generated and compiled.
+After you finished on editing the units.json file with your new content, go to the base project (*units*) and run the follwoing gradle command:
 
-> **If you think that this new unit is helpful for others, contribute it to the library with a pull request! but don't forget to test it first ;)**
+> ./gradlw generate
+
+This will run the generator and copy the generated files into their projects
+
+## Validations
+
+Before generting, the units generator does some validations on the units.json file automatically. These validations are:
+
+* **Syntax validations** - these validations are recieved using a Json Schema. the units.json must fit the schema in order for the generator to run.
+* **Logical validations** - the data in the units.json is checked before generating.
+
+**Pay Attention:**
+
+Not all validations are running automatically. We are improving our validations all the time, but sometimes we can miss things. Add new units carefully.
+
+# What's next?
+
+* You should compile the projects to see that the generation passed well
+* You should add unit tests that checks conversions, printings, etc.
+* If you think that this new unit is helpful for others, contribute it to the library with a pull request! but don't forget to test it first.

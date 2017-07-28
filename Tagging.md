@@ -49,7 +49,7 @@ With tags, you can prevent this problem.
 
 ## What are Tags?
 
-Tagging is our way to give a certain unit **special meaning**. in our case, the coordinates are not just arbitrary degrees, but they are latitude and longitude with very distinctive meaning to each one of them.
+Tagging is our way to give a certain unit **special meaning**. in our case, the coordinates are not just arbitrary degrees, but they are latitude and longitude with a very distinctive meaning to each one of them.
 
 With tags we can create a new classes named Latitude and Longitude and use them in our code. We do that by creating a tag struct for each one of them and then create a tagged unit classes:
 
@@ -101,6 +101,13 @@ using TaggedMeters2 = Tag<Meters, tag1, tag2, tag3>; // This unit has the "tag1"
 using TaggedMeters3 = Tag<TaggedMeters1, tag2>; // This unit has both the "tag1" and "tag2" tags.
 ```
 
+Tagging a unit twice with the same tag doesn't have any effect. Therefore, the follwing will compile:
+
+```c++
+using TaggedMeters4 = Tag<Meters, tag1, tag1>;
+static_assert(std::is_same<TaggedMeters1, TaggedMeters4>::value, "Units are not the same!"); // This PASSES the static assert
+```
+
 ## Class Untagging
 
 You can remove tags from a given unit class using the `Untag<>` typedef. For example:
@@ -111,6 +118,8 @@ using UntagedMeters1 = Untag<AllTaggedMeters, tag1>; // This unit has the "tag2"
 using UntagedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only the tag3" tag.
 using UntagedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the tag3" tag.
 ```
+
+Untagging twice a unit with the same tag or untagging a unit with a tag it does not contain has no effect.
 
 ## Object Tagging
 
@@ -123,6 +132,8 @@ auto tm2 = tag<tag1, tag2, tag3>(m); // This object has the "tag1", "tag2" and "
 auto tm3 = tag<tag2>(tm1); // This object has both the "tag1" and "tag2" tags.
 ```
 
+As for classes tagging, tagging twice with the same tag has not effect
+
 ## Object Untagging
 
 Same as class untagging, you can untag unit object using the `untag` function. For example:
@@ -133,6 +144,8 @@ auto um1 = untag<tag1>(am); // This object has the "tag2" and "tag3" tags.
 auto um2 = untag<tag1, tag2>(am); // This object has only the "tag3" tags.
 auto um3 = untag<tag2>(um1); // This object has only the "tag3" tags.
 ```
+
+As for classes untagging, untagging twice with the same tag or untaging with a tag that the unit does not contain has not effect
 
 ## Untag All
 
@@ -148,7 +161,7 @@ bool isSameObject = untagAll(am) == 3_meters; // This is true!
 
 You can use the `hasTag()` function to check if a unit has a certain tag. This function is `static constexpr`, which means:
 
-- it is calculated in compiletime and can be used in (for example)`static_assert`.
+- it is calculated in compile time and can be used in (for example)`static_assert`.
 - it is static, which means it can be run over the class or an instance of the class
 
 ```c++

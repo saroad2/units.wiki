@@ -45,6 +45,8 @@ auto m4 = -m1;
 auto m5 = m1 - m2;
 ```
 
+**Pay Attention:**
+
 The following code won't compile:
 
 ```c++
@@ -55,17 +57,25 @@ Meters m3 = -y; // Will not compile, since you can't convert from different unit
 auto m4 = m - y; ; // Will not compile, since you cannot substract different units.
 ```
 
-## Multiply by Scalar
+## Multiply and Divide by Scalar
 
-You can multiply every unit with doubles from the right and and the left. This operation represent multiplication by scalar. Look at the following code for example:
+You can multiply or divide every unit with doubles.
+Those operations represent multiplication or division by scalar. Look at the following code for example:
 
 
 ```c++
-Meters m1{3};
-auto m2 = 3 * m1; // Equal to Meters{6}
-auto m3 = m1 * 2.5; // Equal to Meters{7.5}
+Meters m1{6};
+auto m2 = 3 * m1; // Equals to Meters{18}
+auto m3 = m1 * 2.5; // Equals to Meters{15}
+auto m4 = m1 / 3; // Equals to Meters{2};
+m2 *= 0.5; // m2 is equal to Meters{9} now
+m3 /= 5; // m3 is equal to Meters{3} now
 ```
 
+
+**Pay Attention:**
+
+You cannot use the "*" and "/" to multiply or divide units. In order to do so, use the `units_multiply()` and `units_ratio()` functions mantioned [here](Units-Operations.md)
 ## Comparison
 
 You can compare between units the same way you compare doubles. Look at the following code for example:
@@ -86,7 +96,7 @@ bool bigger = m1 < m2;
 - \>
 - \>=
 
-The following code won't compile:
+Nevertheless, the following code won't compile:
 
 ```c++
 Meters m{3};
@@ -97,7 +107,7 @@ bool bigger = m < y; // Will not compile, since you cannot compare between diffe
 
 ## Printings
 
-All units support printings. When printing a unit it prints the unit name as well. Look at the following code for example:
+All built-in units support printings. When printing a unit it prints the unit name as well. Look at the following code for example:
 
 ```c++
 cout << Meters{3} << endl; // Will print "3 meters"
@@ -126,6 +136,8 @@ cout << units_cast<Yards>(m) << endl; // Will print "1.094 yards"
 auto m2 = units_cast<Meters>(y); // Equal to Meters{0.144}
 auto m3 = units_cast<Meters>(f) - m; // Equal to Meters{2.048}
 ```
+
+**Pay Attention**:
 
 The following code will not compile:
 

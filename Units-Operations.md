@@ -66,7 +66,7 @@ Feet height{7.1}; // has no tags
 auto volume = units_multiply<Tag<Liters, tag3>>(length, width, height); // has only "tag3" tag
 ```
 
-`units_multiply()` is a `constexpr` function, which means it can be run in **compiletime**.
+`units_multiply()` is a `constexpr` function, which means it can be run in **compile time**.
 
 ## Units Ratio
 
