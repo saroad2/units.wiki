@@ -12,7 +12,7 @@ If you still wish to add a new unit manually, you should read the contributors g
 
 # Getting started
 
-The units generator reads a [json](http://www.json.org/) file and generate all units from it.
+The units generator reads a [json](http://www.json.org/) file and generates all units from it.
 This json file is in unit_generator/src/main/resources/data/units.json.
 Edit this file in order to add new unit types and unit scales.
 
@@ -41,7 +41,7 @@ For example:
 
 In order to add new complex type, add to your new unit type json object a "ratio" slot with a json object that has the following slots in it:
 * numerators - a json list of strings with the names of the units which are in the numerator of the declaration fraction. If a unit is multiplied few times in the numerator, write it the same amount of times.
-* denumerators - a json list of strings with the names of the units which are in the denumerator of the declaration fraction. If a unit is multiplied few times in the denumerator, write it the same amount of times.
+* denomerators - a json list of strings with the names of the units which are in the denumerator of the declaration fraction. If a unit is multiplied few times in the denumerator, write it the same amount of times.
 
 ### Examples
 
@@ -53,7 +53,7 @@ Basic type:
 }
 ```
 
-Multiply type:
+Multiplication type:
 
 ```json
 {
@@ -131,7 +131,7 @@ Basic type:
 }
 ```
 
-Multiply type:
+Multiplication type:
 
 ```json
 {
@@ -160,19 +160,57 @@ Multiply type:
 }
 ```
 
+## Adding Conversion Tests
+
+Go to unit_generator/src/main/resources/data/units_tests.json.
+This file contains all the conversions possible between different units.
+
+when adding new unit scales (and aspecialy unit types) one should write in this file all of the conversion tests **from** the new scale and **to** the new scale.
+
+Tests are very easy to add:
+* if you add a new unit type, you should add a new test suite for this type. This test suite should have a *unit_type* property specifing which unit type it tests.
+* when adding new scale, you should add test case to the suitable test suite. this test case has a "from" and "to" properties specifing the conversion tested and "value" specifing the conversion value.
+
+for example:
+
+```json
+{
+    "unit_type" : "volume",
+    "test_cases" : [
+        {
+            "from" : "cubic meters",
+            "to": "cubic yards",
+            "value" : 1.3079506193143928
+        },
+        ...
+        {
+            "from" : "cubic yards",
+            "to": "cubic meters",
+            "value" : 0.764554857984
+        },
+        ...
+    ]
+}
+```
+
 ## Generating!
 
-After you finished on editing the units.json file with your new content, go to the base project (*units*) and run the follwoing gradle command:
+After you finished on editing the units.json file with your new content, go to the base project (*units*) and run the following gradle command:
 
-> ./gradlw generate
+> ./gradlew generate
 
+**Pay attention**:
+
+Make sure you compile the generator before generating. You can do it by running:
+
+> ./gradlew units_generator:build
 This will run the generator and copy the generated files into their projects
 
 ## Validations
 
-Before generting, the units generator does some validations on the units.json file automatically. These validations are:
+Before generating, the units generator does some validations on the units.json file automatically. These validations are:
 
-* **Syntax validations** - these validations are recieved using a Json Schema. the units.json must fit the schema in order for the generator to run.
+* **Syntax validations** - these validations are received using a Json Schema. the units.json must fit the schema in order for the generator to run.
 * **Logical validations** - the data in the units.json is checked before generating.
 
 **Pay Attention:**
@@ -182,5 +220,5 @@ Not all validations are running automatically. We are improving our validations 
 # What's next?
 
 * You should compile the projects to see that the generation passed well
-* You should add unit tests that checks conversions, printings, etc.
+* You should add unit tests when necessary (mostly in c++, for now)
 * If you think that this new unit is helpful for others, contribute it to the library with a pull request! but don't forget to test it first.
