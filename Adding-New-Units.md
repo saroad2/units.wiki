@@ -139,7 +139,7 @@ Multiplication type:
     "ratio" : {
         "numerators" : ["length", "length", "length"],
         "denumerators" : []
-    }
+    },
     "unit_scales" : [
         {
             "name" : "cubic meters",
@@ -204,6 +204,7 @@ After you finished on editing the units.json file with your new content, go to t
 Make sure you compile the generator before generating. You can do it by running:
 
 > ./gradlew units_generator:build
+
 This will run the generator and copy the generated files into their projects
 
 ## Validations
