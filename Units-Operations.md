@@ -8,7 +8,7 @@ It is well known that:
 
 > time * speed = distance
 
-But how can we represent this mutiplication in our *units* library?
+But how can we represent this multiplication in our *units* library?
 
 Assume you have the following code:
 
@@ -36,10 +36,10 @@ gives us the result as a Yards object.
 As we've seen, `units_multiply()`calculates the multiplication of two unit objects and returns the result in any wanted unit. The result type given by the user is validated to be from the right type. For example:
 
 ```c++
-auto driveDistance = units_multiply<Degrees>(carSpeed, driveDuration); // This will not compile, since the given result unit is from the worng type
+auto driveDistance = units_multiply<Degrees>(carSpeed, driveDuration); // This will not compile, since the given result unit is from the wrong type
 ```
 
-The order of the multiplyed units doesn't matter. For example:
+The order of the multiplied units doesn't matter. For example:
 ```c++
 auto driveDistance1 = units_multiply<Yards>(carSpeed, driveDuration);
 auto driveDistance2 = units_multiply<Yards>(driveDuration, carSpeed);
@@ -89,7 +89,7 @@ cout << units_ratio<Degrees>(driveDistance, driveDuration) << endl; // This will
 
 **Pay attention**:
 
-The left and right variables of the `units_ratio()` are the numerator and denumerator repectively. Moreover, `units_ratio()` gets exactly 2 parameters.
+The left and right variables of the `units_ratio()` are the numerator and denominator respectively. Moreover, `units_ratio()` gets exactly 2 parameters.
 
 `units_ratio()` is also a `constexpr` function.
 
@@ -105,7 +105,7 @@ auto volume = units_pow<3>(m); // Result is from SquareMeters type
 
 **Pay Attention**:
 
-Not like other units operation, result type of the `units_pow()` function is not given by the user but caluclated directly from the unit that was passed to the function. On the other hand, `units_pow()` **saves tags**. For example:
+Not like other units operation, result type of the `units_pow()` function is not given by the user but calculated directly from the unit that was passed to the function. On the other hand, `units_pow()` **saves tags**. For example:
 
 ```c++
 struct tag1{};
@@ -115,7 +115,7 @@ auto area = units_pow<2>(m); // has "tag1" tag
 auto volume = units_pow<3>(m); // has "tag1" tag
 ```
 
-Most of the times we recommend using the `units_sqr()` and `units_cube()` functions, which are like `units_pow<2>()` and `units_pow<3>()` repectively. They act exatly like `units_multiply()` and `units_ratio()` (result type given by the user, tags are from the result type only, etc.). For example:
+Most of the times we recommend using the `units_sqr()` and `units_cube()` functions, which are like `units_pow<2>()` and `units_pow<3>()` respectively. They act exactly like `units_multiply()` and `units_ratio()` (result type given by the user, tags are from the result type only, etc.). For example:
 
 ```c++
 Meters m{2};

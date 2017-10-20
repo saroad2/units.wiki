@@ -43,7 +43,7 @@ Degrees latitude{32};
 LatLong coordinate{longitude, latitude};
 ```
 
-Did you notice the mistake? Accedently you switched the lat and long.
+Did you notice the mistake? Accidentally you switched the lat and long.
 
 With tags, you can prevent this problem.
 
@@ -101,7 +101,7 @@ using TaggedMeters2 = Tag<Meters, tag1, tag2, tag3>; // This unit has the "tag1"
 using TaggedMeters3 = Tag<TaggedMeters1, tag2>; // This unit has both the "tag1" and "tag2" tags.
 ```
 
-Tagging a unit twice with the same tag doesn't have any effect. Therefore, the follwing will compile:
+Tagging a unit twice with the same tag doesn't have any effect. Therefore, the following will compile:
 
 ```c++
 using TaggedMeters4 = Tag<Meters, tag1, tag1>;
@@ -114,16 +114,16 @@ You can remove tags from a given unit class using the `Untag<>` typedef. For exa
 
 ```c++
 using AllTaggedMeters = Tag<Meters, tag1, tag2, tag3>;
-using UntagedMeters1 = Untag<AllTaggedMeters, tag1>; // This unit has the "tag2" and "tag3" tags.
-using UntagedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only the tag3" tag.
-using UntagedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the tag3" tag.
+using UntaggedMeters1 = Untag<AllTaggedMeters, tag1>; // This unit has the "tag2" and "tag3" tags.
+using UntaggedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only the tag3" tag.
+using UntaggedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the tag3" tag.
 ```
 
 Untagging twice a unit with the same tag or untagging a unit with a tag it does not contain has no effect.
 
 ## Object Tagging
 
-You can tag a given object using the `tag()` function. It creates a new copied object with same value and unit, but with the given tag. Here is an example using the privously defined tags.
+You can tag a given object using the `tag()` function. It creates a new copied object with same value and unit, but with the given tag. Here is an example using the previously defined tags.
 
 ```c++
 Meters m{3};
@@ -145,7 +145,7 @@ auto um2 = untag<tag1, tag2>(am); // This object has only the "tag3" tags.
 auto um3 = untag<tag2>(um1); // This object has only the "tag3" tags.
 ```
 
-As for classes untagging, untagging twice with the same tag or untaging with a tag that the unit does not contain has not effect
+As for classes untagging, untagging twice with the same tag or untagging with a tag that the unit does not contain has not effect
 
 ## Untag All
 
@@ -153,7 +153,7 @@ You can untag all tags from classes using the `UntagAll<>` typedef and from obje
 
 ```c++
 using AllUntaggedMeters = UntagAll<AllTaggedMeters>;
-bool isSameClass = std::is_same<AllUntaggdMeters, Meters>::value // This is true!
+bool isSameClass = std::is_same<AllUntaggedMeters, Meters>::value // This is true!
 bool isSameObject = untagAll(am) == 3_meters; // This is true!
 ```
 

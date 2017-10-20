@@ -12,7 +12,7 @@ If you still wish to add a new unit manually, you should read the contributors g
 
 # Getting started
 
-The units generator reads a [json](http://www.json.org/) file and generates all units from it.
+The units generator reads a [json](http://www.json.org/) file and generate all units from it.
 This json file is in unit_generator/src/main/resources/data/units.json.
 Edit this file in order to add new unit types and unit scales.
 
@@ -23,7 +23,7 @@ There are 2 kinds of unit types:
 
 ### Basic type
 
-This is a type that's not dependant on any other unit type. For example, length, duration, mass, angle, etc.
+This is a type that's not dependent on any other unit type. For example, length, duration, mass, angle, etc.
 A new unit type is a basic type by default.
 
 ### Complex type
@@ -35,13 +35,13 @@ For example:
 
 > area = length * length
 
-> force = mass \* length / duration \* duration = mass \* exceleration
+> force = mass \* length / duration \* duration = mass \* acceleration
 
 > energy = mass \* length \* length / duration \* duration = mass \* speed \* speed = force \* length
 
 In order to add new complex type, add to your new unit type json object a "ratio" slot with a json object that has the following slots in it:
 * numerators - a json list of strings with the names of the units which are in the numerator of the declaration fraction. If a unit is multiplied few times in the numerator, write it the same amount of times.
-* denomerators - a json list of strings with the names of the units which are in the denumerator of the declaration fraction. If a unit is multiplied few times in the denumerator, write it the same amount of times.
+* denominators - a json list of strings with the names of the units which are in the denominator of the declaration fraction. If a unit is multiplied few times in the denominator, write it the same amount of times.
 
 ### Examples
 
@@ -60,7 +60,7 @@ Multiplication type:
     "type_name" : "area",
     "ratio" : {
         "numerators" : ["length", "length"],
-        "denumerators" : []
+        "denominators" : []
     }
 }
 ```
@@ -73,7 +73,7 @@ Ratio type:
     "type_name" : "speed",
     "ratio" : {
         "numerators" : ["length"],
-        "denumerators" : ["duration"]
+        "denominators" : ["duration"]
     }
 ```
 
@@ -84,7 +84,7 @@ Complex type:
     "type_name" : "force",
     "ratio" : {
         "numerators" : ["mass", "length"],
-        "denumerators" : ["duration", "duration"]
+        "denominators" : ["duration", "duration"]
     }
 ```
 
@@ -97,8 +97,8 @@ You should add the new scale to the "unit_scales" list of this type as a json ob
 Every new scale must also have **exactly one** of the following slots:
 
 * "is_basic" - this is a boolean slot that says that this is the first scale of a type. There can be at most one scale with this slot per type, and basic types must have one.
-* "multiplyer_number" and "relative_to" - those slots imply the relation between this new scale **to an existing scale**. for example, yards is 0.9144 meters.
-* "multiplyer_string" and "relative_to" - Same is the above, but with string such as kilo, mega, centi, etc. as a multiplyer.
+* "multiplier_number" and "relative_to" - those slots imply the relation between this new scale **to an existing scale**. for example, yards is 0.9144 meters.
+* "multiplier_string" and "relative_to" - Same is the above, but with string such as kilo, mega, centi, etc. as a multiplier.
 * "ratio" - same as types ratio, but for scales. for example:
 > newtons = kilograms * meters / seconds * seconds
 
@@ -118,13 +118,13 @@ Basic type:
         {
             "singular_name" : "yard",
             "plural_name" : "yards",
-            "multiplyer_number" : 0.9144,
+            "multiplier_number" : 0.9144,
             "relative_to" : "meters"
         },
         {
             "singular_name" : "kilometer",
             "plural_name" : "kilometers",
-            "multiplyer_string" : "kilo",
+            "multiplier_string" : "kilo",
             "relative_to" : "meters"
         }
     ]
@@ -138,7 +138,7 @@ Multiplication type:
     "type_name" : "volume",
     "ratio" : {
         "numerators" : ["length", "length", "length"],
-        "denumerators" : []
+        "denominators" : []
     },
     "unit_scales" : [
         {
@@ -147,13 +147,13 @@ Multiplication type:
             "plural_name" : "meters^3",
             "ratio" : {
                 "numerators" : ["meters", "meters", "meters"],
-                "denumerators" : []
+                "denominators" : []
             }
         },
         {
             "singular_name" : "liter",
             "plural_name" : "liters",
-            "multiplyer_string" : "milli",
+            "multiplier_string" : "milli",
             "relative_to" : "cubic meters"
         }
     ]
@@ -165,11 +165,11 @@ Multiplication type:
 Go to unit_generator/src/main/resources/data/units_tests.json.
 This file contains all the conversions possible between different units.
 
-when adding new unit scales (and aspecialy unit types) one should write in this file all of the conversion tests **from** the new scale and **to** the new scale.
+when adding new unit scales (and especially unit types) one should write in this file all of the conversion tests **from** the new scale and **to** the new scale.
 
 Tests are very easy to add:
-* if you add a new unit type, you should add a new test suite for this type. This test suite should have a *unit_type* property specifing which unit type it tests.
-* when adding new scale, you should add test case to the suitable test suite. this test case has a "from" and "to" properties specifing the conversion tested and "value" specifing the conversion value.
+* if you add a new unit type, you should add a new test suite for this type. This test suite should have a *unit_type* property specifying which unit type it tests.
+* when adding new scale, you should add test case to the suitable test suite. this test case has a "from" and "to" properties specifying the conversion tested and "value" specifying the conversion value.
 
 for example:
 

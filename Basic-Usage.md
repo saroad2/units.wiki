@@ -4,7 +4,7 @@ back to [home](Home.md)
 
 The following examples are relevant to all units given by the *units* library.
 
-## Construtors
+## Constructors
 
 All units classes are supporting the following constructors:
 
@@ -33,9 +33,9 @@ Meters m2{y}; // Will not compile, since there is not implicit conversion betwee
 
 The reason the double constructor is explicit is that we want the user to declare the unit he is using in his code. Using the `explicit` keyword of c++ helps us get this effect.
 
-## Sumation and Substraction
+## Summation and Subtraction
 
-You can add and substract units objects from the same class. Look at the following code for example:
+You can add and subtract units objects from the same class. Look at the following code for example:
 
 ```c++
 Meters m1{3};
@@ -54,7 +54,7 @@ Meters m{3};
 Yards y{4};
 auto m2 = m + y; // Will not compile, since you cannot sum different units.
 Meters m3 = -y; // Will not compile, since you can't convert from different units implicitly.
-auto m4 = m - y; ; // Will not compile, since you cannot substract different units.
+auto m4 = m - y; ; // Will not compile, since you cannot subtract different units.
 ```
 
 ## Multiply and Divide by Scalar
@@ -75,7 +75,7 @@ m3 /= 5; // m3 is equal to Meters{3} now
 
 **Pay Attention:**
 
-You cannot use the "*" and "/" to multiply or divide units. In order to do so, use the `units_multiply()` and `units_ratio()` functions mantioned [here](Units-Operations.md)
+You cannot use the "*" and "/" to multiply or divide units. In order to do so, use the `units_multiply()` and `units_ratio()` functions mentioned [here](Units-Operations.md)
 ## Comparison
 
 You can compare between units the same way you compare doubles. Look at the following code for example:
@@ -143,5 +143,5 @@ The following code will not compile:
 
 ```c++
 Meters m{1};
-cout << units_cast<Knots>(m) << endl; // Will not compile, since you cannot cast untis from different types (speed and length)
+cout << units_cast<Knots>(m) << endl; // Will not compile, since you cannot cast units from different types (speed and length)
 ```
