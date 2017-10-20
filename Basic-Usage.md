@@ -1,6 +1,6 @@
 # Basic Usage
 
-back to [home](Home.md)
+Go back [Home](https://github.com/saroad2/units/wiki)
 
 The following examples are relevant to all units given by the *units* library.
 
@@ -75,7 +75,7 @@ m3 /= 5; // m3 is equal to Meters{3} now
 
 **Pay Attention:**
 
-You cannot use the "*" and "/" to multiply or divide units. In order to do so, use the `units_multiply()` and `units_ratio()` functions mentioned [here](Units-Operations.md)
+You cannot use the "*" and "/" to multiply or divide units. In order to do so, use the `units_multiply()` and `units_ratio()` functions mentioned [here](https://github.com/saroad2/units/wiki/Units-Operations)
 ## Comparison
 
 You can compare between units the same way you compare doubles. Look at the following code for example:
