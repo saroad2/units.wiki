@@ -19,8 +19,8 @@ private:
 }
 ```
 
-Now, you want to use the *units* library in order to make sure that the given coordinates are from the right type.
-You remember that latitude and longitude are actually angle units measured in degrees, so you choose to implement the class in this way:
+Now, you want to use the *units* library in order to make sure that the given coordinates are of the right type.
+You remember that latitude and longitude are actually angle units measured in degrees, so you choose to implement the class like this:
 
 ```c++
 class LatLong
@@ -43,15 +43,15 @@ Degrees latitude{32};
 LatLong coordinate{longitude, latitude};
 ```
 
-Did you notice the mistake? Accidentally you switched the lat and long.
+Did you notice the mistake? You accidentally switched between the latitude and the longitude.
 
-With tags, you can prevent this problem.
+With tags, you can prevent this mistake.
 
 ## What are Tags?
 
-Tagging is our way to give a certain unit **special meaning**. in our case, the coordinates are not just arbitrary degrees, but they are latitude and longitude with a very distinctive meaning to each one of them.
+Tagging is our way to give a certain unit a **special meaning**. In our case, the coordinates are not just arbitrary degrees, but they are latitude and longitude with a very distinctive meaning to each one of them.
 
-With tags we can create a new classes named Latitude and Longitude and use them in our code. We do that by creating a tag struct for each one of them and then create a tagged unit classes:
+With tags we can create new classes named Latitude and Longitude and use them in our code. We do that by creating a tag struct for each one of them and then create tagged unit classes:
 
 ```c++
 struct latitude_tag{};
@@ -80,16 +80,16 @@ Longitude longitude{33};
 LatLong coordinate{latitude, longitude};
 ```
 
-and the following code will not compile:
+And the following code will not compile:
 
 ```c++
-LatLong coordinate{latitude, Degrees{33}}; // This will not compile, since you cannot use untagged units.
-LatLong coordinate{longitude, latitude}; // This will not compile, since the values are switches
+LatLong coordinate{latitude, Degrees{33}}; // This will not compile since you cannot use untagged units.
+LatLong coordinate{longitude, latitude}; // This will not compile since the values are switched
 ```
 
 ## Class Tagging
 
-As in the example above, you can tag classes by using the `Tag<>` typedef. It takes a unit class and tag classes and creates a tagged unit with those tags. for example:
+As in the example above, you can tag classes by using the `Tag<>` typedef. It takes a unit class and tag classes and creates a tagged unit with those tags. For example:
 
 ```c++
 struct tag1{};
@@ -115,11 +115,11 @@ You can remove tags from a given unit class using the `Untag<>` typedef. For exa
 ```c++
 using AllTaggedMeters = Tag<Meters, tag1, tag2, tag3>;
 using UntaggedMeters1 = Untag<AllTaggedMeters, tag1>; // This unit has the "tag2" and "tag3" tags.
-using UntaggedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only the tag3" tag.
-using UntaggedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the tag3" tag.
+using UntaggedMeters2 = Untag<AllTaggedMeters, tag1, tag2>; // This unit has only the "tag3" tag.
+using UntaggedMeters3 = Untag<UntaggedMeters1, tag2>; // This unit has only the "tag3" tag.
 ```
 
-Untagging twice a unit with the same tag or untagging a unit with a tag it does not contain has no effect.
+Untagging a unit with the same tag twice, or untagging a unit with a tag it does not contain, has no effect.
 
 ## Object Tagging
 
@@ -132,7 +132,7 @@ auto tm2 = tag<tag1, tag2, tag3>(m); // This object has the "tag1", "tag2" and "
 auto tm3 = tag<tag2>(tm1); // This object has both the "tag1" and "tag2" tags.
 ```
 
-As for classes tagging, tagging twice with the same tag has not effect
+Same as classes tagging, tagging twice with the same tag has no effect.
 
 ## Object Untagging
 
@@ -145,7 +145,7 @@ auto um2 = untag<tag1, tag2>(am); // This object has only the "tag3" tags.
 auto um3 = untag<tag2>(um1); // This object has only the "tag3" tags.
 ```
 
-As for classes untagging, untagging twice with the same tag or untagging with a tag that the unit does not contain has not effect
+Same as class untagging, untagging the same tag twice or untagging with a tag that the unit does not contain, has no effect.
 
 ## Untag All
 
@@ -161,8 +161,8 @@ bool isSameObject = untagAll(am) == 3_meters; // This is true!
 
 You can use the `hasTag()` function to check if a unit has a certain tag. This function is `static constexpr`, which means:
 
-- it is calculated in compile time and can be used in (for example)`static_assert`.
-- it is static, which means it can be run over the class or an instance of the class
+- It is calculated in compile time and can be used in `static_assert` (for example).
+- It is static, which means it can be run over the class or an instance of the class.
 
 ```c++
 if (tm1.hasTag<tag1>()) cout << "object has tag!" << endl; // Printed!
